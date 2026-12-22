@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2e1065" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TaxAI Edu - Asisten & Kalkulator Pajak</title>
+  <style>
+    :root {
+      --purple-dark: #2e1065;
+      --purple-mid: #4c1d95;
+      --blue-deep: #1d4ed8;
+      --blue-bright: #0284c7;
+      --bg-app: #f1f5f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --grad-primary: linear-gradient(135deg, #2e1065 0%, #4c1d95 45%, #1d4ed8 100%);
+      --grad-accent: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .top-bar {
+      background: var(--grad-primary);
+      color: #ffffff;
+      padding: 18px 16px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 25px rgba(46, 16, 101, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-row {
+      max-width: 720px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .app-brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .app-brand p {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+    .status-dot.live { background: #34d399; }
+
+    .search-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 12px 42px 12px 40px;
+      border-radius: 14px;
+      border: none;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+      outline: none;
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      display: flex;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      color: #475569;
+      cursor: pointer;
+      display: none;
+    }
+
+    .main-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title-row h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .badge-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .menu-tile {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-tile:active {
+      transform: scale(0.98);
+      border-color: #4c1d95;
+    }
+
+    .tile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .bg-purple { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+    .bg-blue { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+    .bg-indigo { background: linear-gradient(135deg, #312e81, #4f46e5); }
+    .bg-cyan { background: linear-gradient(135deg, #0369a1, #0ea5e9); }
+
+    .menu-tile strong {
+      font-size: 13px;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .menu-tile span {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .reg-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .reg-item:last-child { margin-bottom: 0; }
+
+    .reg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .reg-header strong {
+      font-size: 13px;
+      color: var(--purple-mid);
+    }
+
+    .reg-pasal {
+      font-size: 10px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .reg-item p {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      white-space: nowrap;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #ede9fe;
+      border-color: #7c3aed;
+      color: #4c1d95;
+    }
+
+    .chat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 220px;
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .bubble.ai {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .ai-input-row input:focus {
+      border-color: #4c1d95;
+    }
+
+    .btn-send {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .segment-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--purple-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: #1d4ed8;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--grad-accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .result-panel {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .result-header span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--purple-mid);
+    }
+
+    .rate-pill {
+      background: #ffffff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .result-nominal {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bar-progress {
+      height: 100%;
+      background: var(--grad-primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .result-note {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .history-row strong {
+      font-size: 12.5px;
+      color: var(--purple-dark);
+      display: block;
+    }
+
+    .history-row small {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.5;
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0 10px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--purple-mid);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      z-index: 80;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-brand">
+        <div class="app-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <h1>TaxAI Edu</h1>
+          <p>Asisten Pajak & Regulasi Cerdas</p>
+        </div>
+      </div>
+      <button class="status-pill" onclick="toggleApiModal(true)">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">Mode Demo</span>
+      </button>
+    </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input type="text" id="globalSearchInput" placeholder="Cari pasal, tarif PPh 21, UMKM, PPN, atau PPh Badan..." oninput="handleGlobalSearch(this.value)" />
+      <button id="btnClearSearch" class="search-clear" onclick="clearGlobalSearch()">✕</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <section id="view-home" class="view-panel active">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Layanan Utama</h2>
+          <span class="badge-tag">Siap Offline</span>
+        </div>
+        <div class="quick-grid">
+          <button class="menu-tile" onclick="openTab('view-ai')">
+            <div class="tile-icon bg-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <strong>Tanya AI Pajak</strong>
+              <span>Konsultasi pasal & aturan</span>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="openTab('view-calc', 'pph21')">
+            <div class="tile-icon bg-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            </div>
+            <div>
+              <strong>Hitung PPh 21</strong>
+              <span>Simulasi TER bulanan</span>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="openTab('view-calc', 'badan')">
+            <div class="tile-icon bg-indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <div>
+              <strong>PPh Badan 31E</strong>
+              <span>Tarif 22% & diskon 50%</span>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="openTab('view-calc', 'umkm')">
+            <div class="tile-icon bg-cyan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            </div>
+            <div>
+              <strong>PPh UMKM & PPN</strong>
+              <span>Final 0,5% & PPN 11%/12%</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="dirTitle">Referensi Tarif & Pasal Populer</h2>
+          <span id="dirCount" class="badge-tag">6 Regulasi</span>
+        </div>
+        <div id="regulationList"></div>
+        <div id="noSearchBox" class="hidden" style="text-align:center; padding:14px 0;">
+          <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Pasal atau kata kunci tidak ditemukan di daftar cepat.</p>
+          <button class="btn-full" onclick="forwardSearchToAI()">Tanyakan Langsung ke AI</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer Akademik:</strong> Aplikasi ini adalah <em>prototype</em> simulasi pembelajaran untuk tugas kuliah. Hasil perhitungan dan jawaban AI bersifat edukatif serta bukan pengganti konsultasi resmi Direktorat Jenderal Pajak (DJP).
+      </div>
+    </section>
+
+    <section id="view-ai" class="view-panel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Asisten AI Perpajakan</h2>
+          <button onclick="copyLastAi()" style="background:#ede9fe; border:none; color:#5b21b6; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Salin Jawaban</button>
+        </div>
+
+        <div class="chips-scroll">
+          <button class="chip-btn" onclick="sendQuickAI('Apa aturan PPh Badan 22% dan diskon Pasal 31E?')">PPh Badan Pasal 31E</button>
+          <button class="chip-btn" onclick="sendQuickAI('Bagaimana cara hitung PPh 21 skema TER?')">Skema PPh 21 TER</button>
+          <button class="chip-btn" onclick="sendQuickAI('Jelaskan PPh Final UMKM 0,5% dan batas Rp500 juta!')">UMKM 0,5%</button>
+          <button class="chip-btn" onclick="sendQuickAI('Kapan pengusaha wajib menjadi PKP untuk PPN?')">Syarat PKP & PPN</button>
+        </div>
+
+        <div id="chatContainer" class="chat-box">
+          <div class="bubble ai">Halo! Saya asisten AI perpajakan Anda. Silakan ketik pertanyaan seputar pasal UU HPP, PPh 21, PPh Badan, UMKM, atau PPN di bawah ini.</div>
+        </div>
+
+        <div class="ai-input-row">
+          <input type="text" id="aiTextInput" placeholder="Ketik pertanyaan pajak di sini..." onkeypress="if(event.key==='Enter') sendAiMessage()" />
+          <button class="btn-send" onclick="sendAiMessage()">Kirim</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-calc" class="view-panel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Kalkulator Simulasi Pajak</h2>
+          <span class="badge-tag">4-in-1</span>
+        </div>
+
+        <div class="segment-tabs">
+          <button class="seg-btn active" data-calc="pph21" onclick="selectCalcTab('pph21')">PPh 21</button>
+          <button class="seg-btn" data-calc="badan" onclick="selectCalcTab('badan')">PPh Badan</button>
+          <button class="seg-btn" data-calc="umkm" onclick="selectCalcTab('umkm')">UMKM</button>
+          <button class="seg-btn" data-calc="ppn" onclick="selectCalcTab('ppn')">PPN</button>
+        </div>
+
+        <div id="form-pph21" class="calc-box">
+          <label class="field-label">Penghasilan Bruto per Bulan (Rp)</label>
+          <input type="number" id="valBruto21" class="field-input" placeholder="Contoh: 12000000" />
+          <label class="field-label">Kategori Status PTKP (TER)</label>
+          <select id="valPtkp21" class="field-input">
+            <option value="A">Kategori A (TK/0, TK/1, K/0)</option>
+            <option value="B">Kategori B (TK/2, TK/3, K/1, K/2)</option>
+            <option value="C">Kategori C (K/3)</option>
+          </select>
+          <button class="btn-full" onclick="computeTax('pph21')">Hitung PPh 21 Bulanan</button>
+        </div>
+
+        <div id="form-badan" class="calc-box hidden">
+          <label class="field-label">Peredaran Bruto / Omzet Setahun (Rp)</label>
+          <input type="number" id="valOmzetBadan" class="field-input" placeholder="Contoh: 6000000000" />
+          <label class="field-label">Penghasilan Kena Pajak / Laba Fiskal (Rp)</label>
+          <input type="number" id="valPkpBadan" class="field-input" placeholder="Contoh: 800000000" />
+          <button class="btn-full" onclick="computeTax('badan')">Hitung PPh Badan (Pasal 17 & 31E)</button>
+        </div>
+
+        <div id="form-umkm" class="calc-box hidden">
+          <label class="field-label">Omzet Bruto Bulan Ini (Rp)</label>
+          <input type="number" id="valOmzetUmkm" class="field-input" placeholder="Contoh: 45000000" />
+          <label class="field-label">Akumulasi Omzet Tahun Berjalan (Rp)</label>
+          <input type="number" id="valAkumUmkm" class="field-input" placeholder="Contoh: 520000000" />
+          <label class="field-label">Jenis Wajib Pajak</label>
+          <select id="valJenisUmkm" class="field-input">
+            <option value="op">Orang Pribadi (Bebas pajak s.d. 500 jt/thn)</option>
+            <option value="badan">Badan Usaha (CV / PT Perorangan)</option>
+          </select>
+          <button class="btn-full" onclick="computeTax('umkm')">Hitung PPh Final 0,5%</button>
+        </div>
+
+        <div id="form-ppn" class="calc-box hidden">
+          <label class="field-label">Dasar Pengenaan Pajak / Harga Jual (Rp)</label>
+          <input type="number" id="valDppPpn" class="field-input" placeholder="Contoh: 15000000" />
+          <label class="field-label">Tarif PPN Berlaku</label>
+          <select id="valTarifPpn" class="field-input">
+            <option value="0.11">11% (Tarif Efektif Barang/Jasa Umum)</option>
+            <option value="0.12">12% (Tarif UU HPP / Barang Mewah)</option>
+          </select>
+          <button class="btn-full" onclick="computeTax('ppn')">Hitung PPN Terutang</button>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-header">
+            <span>Estimasi Pajak Terutang</span>
+            <span id="outEffRate" class="rate-pill">0% Efektif</span>
+          </div>
+          <div id="outNominal" class="result-nominal">Rp 0</div>
+          <div class="bar-track">
+            <div id="outBar" class="bar-progress"></div>
+          </div>
+          <p id="outNote" class="result-note">Masukkan nominal di atas untuk melihat rincian langkah perhitungan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-history" class="view-panel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Riwayat Simulasi</h2>
+          <button onclick="wipeHistory()" style="background:none; border:none; color:#ef4444; font-size:11.5px; font-weight:700; cursor:pointer;">Hapus Semua</button>
+        </div>
+        <div id="historyBox">
+          <p style="text-align:center; font-size:12px; color:#94a3b8; padding:24px 0;">Belum ada riwayat perhitungan.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="view-home" onclick="openTab('view-home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-btn" data-target="view-ai" onclick="openTab('view-ai')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Tanya AI</span>
+    </button>
+    <button class="nav-btn" data-target="view-calc" onclick="openTab('view-calc')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+      <span>Kalkulator</span>
+    </button>
+    <button class="nav-btn" data-target="view-history" onclick="openTab('view-history')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Riwayat</span>
+    </button>
+  </nav>
+
+  <div id="apiModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:15px; color:#2e1065;">Konfigurasi Gemini API Key</h3>
+        <button onclick="toggleApiModal(false)" style="background:none; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:12px;">
+        Masukkan API Key dari <strong>Google AI Studio</strong> untuk jawaban AI bebas secara live. Jika kosong, aplikasi otomatis memakai <strong>Mode Demo Offline</strong>.
+      </p>
+      <input type="password" id="apiKeyInput" class="field-input" placeholder="Tempel AIzaSy... di sini" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button onclick="resetApiKey()" style="padding:10px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc; font-size:12px; font-weight:600; cursor:pointer;">Mode Demo</button>
+        <button onclick="saveApiKey()" class="btn-full" style="padding:10px; border-radius:10px;">Simpan Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-msg hidden"></div>
+
+  <script>
+    const REGULATIONS = [
+      { title: "PPh Pasal 21 (Skema TER)", pasal: "PP 58/2023", desc: "Pemotongan pajak gaji karyawan masa Jan–Nov menggunakan Tarif Efektif Rata-Rata berdasarkan kategori PTKP A, B, atau C." },
+      { title: "PPh Badan & Fasilitas 31E", pasal: "UU HPP Ps. 17 & 31E", desc: "Tarif umum PPh Badan sebesar 22%. Omzet s.d. Rp50 Miliar mendapat diskon tarif 50% (11%) untuk bagian omzet s.d. Rp4,8 Miliar." },
+      { title: "PPh Final UMKM 0,5%", pasal: "PP 55/2022", desc: "Tarif 0,5% dari omzet bulanan. Wajib Pajak Orang Pribadi bebas pajak (0%) untuk akumulasi omzet sampai dengan Rp500 juta/tahun." },
+      { title: "PPN (Pajak Pertambahan Nilai)", pasal: "UU HPP Ps. 7", desc: "Tarif PPN 11% untuk barang/jasa umum dan 12% untuk barang mewah. Wajib dipungut oleh Pengusaha Kena Pajak (PKP)." },
+      { title: "Batasan Pengusaha Kena Pajak", pasal: "PMK 197/2013", desc: "Pengusaha dengan peredaran bruto melebihi Rp4,8 miliar dalam satu tahun buku wajib dikukuhkan sebagai PKP." },
+      { title: "PPh Pasal 23 (Jasa & Modal)", pasal: "UU PPh Ps. 23", desc: "Tarif 15% untuk dividen, bunga, royalti, hadiah; serta tarif 2% untuk imbalan jasa teknik, manajemen, dan konsultan." }
+    ];
+
+    let geminiKey = localStorage.getItem('taxaiedu_key') || '';
+    let historyData = JSON.parse(localStorage.getItem('taxaiedu_hist') || '[]');
+    let lastAiAnswer = '';
+
+    renderRegulations(REGULATIONS);
+    refreshApiStatus();
+    renderHistoryList();
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function formatIDR(val) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val);
+    }
+
+    function openTab(viewId, subCalc) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.target === viewId);
+      });
+
+      if (subCalc) selectCalcTab(subCalc);
+    }
+
+    function renderRegulations(list) {
+      const container = document.getElementById('regulationList');
+      const emptyBox = document.getElementById('noSearchBox');
+      document.getElementById('dirCount').textContent = `${list.length} Regulasi`;
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+      emptyBox.classList.add('hidden');
+      container.innerHTML = list.map(item => `
+        <div class="reg-item">
+          <div class="reg-header">
+            <strong>${item.title}</strong>
+            <span class="reg-pasal">${item.pasal}</span>
+          </div>
+          <p>${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleGlobalSearch(keyword) {
+      const q = keyword.trim().toLowerCase();
+      document.getElementById('btnClearSearch').style.display = q ? 'block' : 'none';
+      if (!document.getElementById('view-home').classList.contains('active')) {
+        openTab('view-home');
+      }
+      const filtered = REGULATIONS.filter(r =>
+        r.title.toLowerCase().includes(q) ||
+        r.pasal.toLowerCase().includes(q) ||
+        r.desc.toLowerCase().includes(q)
+      );
+      document.getElementById('dirTitle').textContent = q ? `Hasil Pencarian "${keyword}"` : 'Referensi Tarif & Pasal Populer';
+      renderRegulations(filtered);
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById('globalSearchInput');
+      inp.value = '';
+      handleGlobalSearch('');
+    }
+
+    function forwardSearchToAI() {
+      const q = document.getElementById('globalSearchInput').value.trim();
+      openTab('view-ai');
+      if (q) {
+        document.getElementById('aiTextInput').value = `Jelaskan aturan pajak mengenai: ${q}`;
+        sendAiMessage();
+      }
+    }
+
+    function toggleApiModal(show) {
+      const m = document.getElementById('apiModal');
+      if (show) {
+        document.getElementById('apiKeyInput').value = geminiKey;
+        m.classList.remove('hidden');
+      } else {
+        m.classList.add('hidden');
+      }
+    }
+
+    function saveApiKey() {
+      geminiKey = document.getElementById('apiKeyInput').value.trim();
+      localStorage.setItem('taxaiedu_key', geminiKey);
+      refreshApiStatus();
+      toggleApiModal(false);
+      toast(geminiKey ? 'API Key Gemini aktif!' : 'Mode Demo diaktifkan.');
+    }
+
+    function resetApiKey() {
+      geminiKey = '';
+      localStorage.removeItem('taxaiedu_key');
+      document.getElementById('apiKeyInput').value = '';
+      refreshApiStatus();
+      toggleApiModal(false);
+      toast('Beralih ke Mode Demo Offline.');
+    }
+
+    function refreshApiStatus() {
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      if (geminiKey) {
+        dot.classList.add('live');
+        txt.textContent = 'AI Live';
+      } else {
+        dot.classList.remove('live');
+        txt.textContent = 'Mode Demo';
+      }
+    }
+
+    function sendQuickAI(text) {
+      document.getElementById('aiTextInput').value = text;
+      sendAiMessage();
+    }
+
+    function copyLastAi() {
+      if (!lastAiAnswer) return toast('Belum ada jawaban AI untuk disalin.');
+      navigator.clipboard.writeText(lastAiAnswer);
+      toast('Jawaban AI disalin!');
+    }
+
+    function appendBubble(text, sender) {
+      const box = document.getElementById('chatContainer');
+      const div = document.createElement('div');
+      div.className = `bubble ${sender}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendAiMessage() {
+      const input = document.getElementById('aiTextInput');
+      const q = input.value.trim();
+      if (!q) return toast('Tulis pertanyaan terlebih dahulu.');
+
+      appendBubble(q, 'user');
+      input.value = '';
+      const loadingBubble = appendBubble('Sedang menganalisis pasal & regulasi...', 'ai');
+
+      if (geminiKey) {
+        try {
+          const sys = "Anda adalah asisten edukasi perpajakan Indonesia untuk prototype tugas kuliah. Jawab ringkas, terstruktur, dan sebutkan dasar hukum/pasal yang relevan (UU HPP, UU PPh, UU PPN, atau PP).";
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `${sys}\n\nPertanyaan: ${q}` }] }] })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message);
+          const ans = data.candidates[0].content.parts[0].text;
+          loadingBubble.textContent = ans;
+          lastAiAnswer = ans;
+        } catch (e) {
+          loadingBubble.textContent = `⚠️ Koneksi API gagal: ${e.message}. Hapus API Key untuk menggunakan Mode Demo Offline.`;
+        }
+      } else {
+        setTimeout(() => {
+          const low = q.toLowerCase();
+          let ans = '';
+          if (low.includes('badan') || low.includes('31e')) {
+            ans = "📌 Dasar Hukum: Pasal 17 ayat (1) huruf b & Pasal 31E UU PPh (UU HPP).\n\n• Tarif Umum PPh Badan: 22% dari Penghasilan Kena Pajak.\n• Fasilitas Pasal 31E: WP Badan dengan omzet s.d. Rp50 miliar mendapat pengurangan tarif 50% (menjadi 11%) atas bagian PKP dari peredaran bruto sampai dengan Rp4,8 miliar.";
+          } else if (low.includes('21') || low.includes('ter')) {
+            ans = "📌 Dasar Hukum: PP Nomor 58 Tahun 2023 & PMK 168 Tahun 2023.\n\n• Masa Januari–November: Pemotongan PPh 21 menggunakan Tarif Efektif Rata-Rata (TER) bulanan berdasarkan kategori PTKP (A, B, atau C).\n• Masa Desember: Dihitung ulang dengan tarif progresif Pasal 17 UU PPh dikurangi pajak yang telah dipotong Jan–Nov.";
+          } else if (low.includes('umkm')) {
+            ans = "📌 Dasar Hukum: PP Nomor 55 Tahun 2022 & Pasal 4 ayat (2) UU HPP.\n\n• Tarif: 0,5% dari peredaran bruto setiap bulan.\n• Khusus WP Orang Pribadi: Akumulasi omzet sampai dengan Rp500.000.000 dalam satu tahun pajak tidak dikenai PPh Final (0%).";
+          } else if (low.includes('pkp') || low.includes('ppn')) {
+            ans = "📌 Dasar Hukum: Pasal 3A UU PPN & PMK 197/PMK.03/2013.\n\n• Pengusaha dengan omzet melebihi Rp4,8 miliar dalam satu tahun buku wajib dikukuhkan sebagai Pengusaha Kena Pajak (PKP) dan memungut PPN (11% umum / 12% barang mewah).";
+          } else {
+            ans = `📌 Analisis Simulasi (${q}):\n\nBerdasarkan UU Harmonisasi Peraturan Perpajakan (UU No. 7 Tahun 2021), kewajiban pajak dihitung dari Dasar Pengenaan Pajak (DPP) dikalikan tarif pasal terkait.\n\n💡 Info: Anda menggunakan Mode Demo Offline. Isi Gemini API Key di pojok kanan atas untuk jawaban AI dinamis.`;
+          }
+          loadingBubble.textContent = ans;
+          lastAiAnswer = ans;
+        }, 550);
+      }
+    }
+
+    function selectCalcTab(type) {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.calc === type));
+      document.querySelectorAll('.calc-box').forEach(f => f.classList.add('hidden'));
+      document.getElementById(`form-${type}`).classList.remove('hidden');
+
+      document.getElementById('outNominal').textContent = 'Rp 0';
+      document.getElementById('outEffRate').textContent = '0% Efektif';
+      document.getElementById('outBar').style.width = '0%';
+      document.getElementById('outNote').textContent = 'Masukkan nominal di atas untuk melihat rincian langkah perhitungan.';
+    }
+
+    function computeTax(type) {
+      let tax = 0, base = 0, label = '', note = '';
+
+      if (type === 'pph21') {
+        base = parseFloat(document.getElementById('valBruto21').value) || 0;
+        const kat = document.getElementById('valPtkp21').value;
+        if (base <= 0) return toast('Masukkan penghasilan bruto bulanan.');
+        let rate = 0;
+        if (kat === 'A') rate = base <= 5400000 ? 0 : (base <= 10000000 ? 0.02 : 0.05);
+        if (kat === 'B') rate = base <= 6200000 ? 0 : (base <= 12000000 ? 0.025 : 0.06);
+        if (kat === 'C') rate = base <= 6600000 ? 0 : (base <= 14000000 ? 0.03 : 0.07);
+        tax = base * rate;
+        label = 'PPh Pasal 21 (TER)';
+        note = `Simulasi TER Kategori ${kat} (${(rate * 100).toFixed(1)}%) × Bruto ${formatIDR(base)} (PP 58/2023).`;
+      } else if (type === 'badan') {
+        const omzet = parseFloat(document.getElementById('valOmzetBadan').value) || 0;
+        base = parseFloat(document.getElementById('valPkpBadan').value) || 0;
+        if (omzet <= 0 || base <= 0) return toast('Lengkapi omzet dan PKP Badan.');
+        if (omzet <= 4800000000) {
+          tax = base * 0.11;
+          note = `Omzet ≤ Rp4,8 Miliar: Seluruh PKP (${formatIDR(base)}) mendapat diskon 50% Pasal 31E (tarif 11%).`;
+        } else if (omzet <= 50000000000) {
+          const fas = (4800000000 / omzet) * base;
+          const non = base - fas;
+          tax = (fas * 0.11) + (non * 0.22);
+          note = `Fasilitas Pasal 31E: PKP Fasilitas ${formatIDR(fas)} (×11%) + Non-Fasilitas ${formatIDR(non)} (×22%).`;
+        } else {
+          tax = base * 0.22;
+          note = `Omzet > Rp50 Miliar: Tarif umum Pasal 17 sebesar 22% × ${formatIDR(base)}.`;
+        }
+        label = 'PPh Badan Tahunan';
+      } else if (type === 'umkm') {
+        base = parseFloat(document.getElementById('valOmzetUmkm').value) || 0;
+        const akum = parseFloat(document.getElementById('valAkumUmkm').value) || base;
+        const jenis = document.getElementById('valJenisUmkm').value;
+        if (base <= 0) return toast('Masukkan omzet bulan ini.');
+        if (jenis === 'op' && akum <= 500000000) {
+          tax = 0;
+          note = `Akumulasi omzet (${formatIDR(akum)}) ≤ Rp500 juta. Bebas PPh Final untuk WP Orang Pribadi (PP 55/2022).`;
+        } else {
+          tax = base * 0.005;
+          note = `Tarif Final 0,5% × Omzet Bulan Ini (${formatIDR(base)}) sesuai PP 55/2022.`;
+        }
+        label = 'PPh Final UMKM';
+      } else if (type === 'ppn') {
+        base = parseFloat(document.getElementById('valDppPpn').value) || 0;
+        const tarif = parseFloat(document.getElementById('valTarifPpn').value);
+        if (base <= 0) return toast('Masukkan nominal DPP / harga jual.');
+        tax = base * tarif;
+        label = `PPN ${(tarif * 100).toFixed(0)}%`;
+        note = `PPN ${(tarif * 100).toFixed(0)}% × ${formatIDR(base)}. Total harga setelah PPN = ${formatIDR(base + tax)}.`;
+      }
+
+      const eff = base > 0 ? ((tax / base) * 100).toFixed(2) : 0;
+      document.getElementById('outNominal').textContent = formatIDR(tax);
+      document.getElementById('outEffRate').textContent = `${eff}% Efektif`;
+      document.getElementById('outBar').style.width = `${Math.min(eff * 3, 100)}%`;
+      document.getElementById('outNote').textContent = note;
+
+      historyData.unshift({ label, amount: formatIDR(tax), time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) });
+      if (historyData.length > 10) historyData.pop();
+      localStorage.setItem('taxaiedu_hist', JSON.stringify(historyData));
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const box = document.getElementById('historyBox');
+      if (historyData.length === 0) {
+        box.innerHTML = '<p style="text-align:center; font-size:12px; color:#94a3b8; padding:24px 0;">Belum ada riwayat perhitungan.</p>';
+        return;
+      }
+      box.innerHTML = historyData.map(h => `
+        <div class="history-row">
+          <div>
+            <strong>${h.label}</strong>
+            <small>Pukul ${h.time}</small>
+          </div>
+          <strong>${h.amount}</strong>
+        </div>
+      `).join('');
+    }
+
+    function wipeHistory() {
+      historyData = [];
+      localStorage.removeItem('taxaiedu_hist');
+      renderHistoryList();
+      toast('Riwayat dibersihkan.');
+    }
+  </script>
+</body>
+</html>
