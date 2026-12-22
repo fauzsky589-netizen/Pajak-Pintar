@@ -34,6 +34,94 @@
       background-color: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
+    }
+
+    /* LOGIN SCREEN */
+    .auth-screen {
+      min-height: 100vh;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+    }
+
+    .auth-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .auth-card h1 {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .auth-card p.sub {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: var(--purple-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .btn-demo-login {
+      width: 100%;
+      padding: 11px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px dashed #7c3aed;
+      background: #f5f3ff;
+      color: #4c1d95;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MAIN APP */
+    .app-shell {
       padding-bottom: 84px;
     }
 
@@ -55,6 +143,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .app-brand {
@@ -64,21 +153,19 @@
     }
 
     .app-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
     }
 
     .app-brand h1 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.3px;
     }
 
     .app-brand p {
@@ -86,14 +173,20 @@
       color: #cbd5e1;
     }
 
-    .status-pill {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -101,8 +194,8 @@
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #fbbf24;
     }
@@ -216,13 +309,13 @@
       background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
       border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       text-align: left;
       cursor: pointer;
       transition: 0.2s;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .menu-tile:active {
@@ -231,8 +324,8 @@
     }
 
     .tile-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -244,15 +337,17 @@
     .bg-blue { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
     .bg-indigo { background: linear-gradient(135deg, #312e81, #4f46e5); }
     .bg-cyan { background: linear-gradient(135deg, #0369a1, #0ea5e9); }
+    .bg-violet { background: linear-gradient(135deg, #5b21b6, #9333ea); }
+    .bg-sky { background: linear-gradient(135deg, #1e40af, #3b82f6); }
 
     .menu-tile strong {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-main);
       display: block;
     }
 
     .menu-tile span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-sub);
     }
 
@@ -315,12 +410,6 @@
       cursor: pointer;
     }
 
-    .chip-btn:hover {
-      background: #ede9fe;
-      border-color: #7c3aed;
-      color: #4c1d95;
-    }
-
     .chat-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -373,10 +462,6 @@
       outline: none;
     }
 
-    .ai-input-row input:focus {
-      border-color: #4c1d95;
-    }
-
     .btn-send {
       background: var(--grad-primary);
       color: #ffffff;
@@ -388,13 +473,14 @@
       cursor: pointer;
     }
 
+    /* Calculator 6-in-1 Tabs */
     .segment-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: #f1f5f9;
-      padding: 4px;
-      border-radius: 12px;
+      padding: 5px;
+      border-radius: 14px;
       margin-bottom: 14px;
     }
 
@@ -402,8 +488,8 @@
       border: none;
       background: transparent;
       padding: 8px 4px;
-      border-radius: 9px;
-      font-size: 11.5px;
+      border-radius: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
@@ -611,230 +697,327 @@
 </head>
 <body>
 
-  <header class="top-bar">
-    <div class="header-row">
-      <div class="app-brand">
-        <div class="app-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+  <!-- LAYAR LOGIN / DAFTAR AKUN -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h1>TaxAI Edu</h1>
+      <p class="sub">Portal Pembelajaran & Simulasi Perpajakan</p>
+
+      <div class="auth-tabs">
+        <button id="tabAuthLogin" class="auth-tab active" onclick="switchAuthMode('login')">Masuk</button>
+        <button id="tabAuthReg" class="auth-tab" onclick="switchAuthMode('register')">Daftar Baru</button>
+      </div>
+
+      <div id="fieldRegName" class="hidden">
+        <label class="field-label">Nama Lengkap / Mahasiswa</label>
+        <input type="text" id="authName" class="field-input" placeholder="Contoh: Rika Danang Fauzan" />
+      </div>
+
+      <label class="field-label">Email atau NPM / Username</label>
+      <input type="text" id="authUser" class="field-input" placeholder="Masukkan email atau username" />
+
+      <label class="field-label">Kata Sandi</label>
+      <input type="password" id="authPass" class="field-input" placeholder="Minimal 4 karakter" onkeypress="if(event.key==='Enter') handleAuthSubmit()" />
+
+      <button id="btnAuthAction" class="btn-full" onclick="handleAuthSubmit()">Masuk ke Aplikasi</button>
+      <button class="btn-demo-login" onclick="loginDemoAccount()">Masuk Cepat (Akun Demo)</button>
+    </div>
+  </div>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="app-brand">
+          <div class="app-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <h1>TaxAI Edu</h1>
+            <p id="welcomeUserText">Halo, Pengguna</p>
+          </div>
         </div>
-        <div>
-          <h1>TaxAI Edu</h1>
-          <p>Asisten Pajak & Regulasi Cerdas</p>
+        <div class="header-actions">
+          <button class="status-pill" onclick="toggleApiModal(true)">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">Demo</span>
+          </button>
+          <button class="status-pill" onclick="logoutUser()" title="Keluar Akun">Keluar</button>
         </div>
       </div>
-      <button class="status-pill" onclick="toggleApiModal(true)">
-        <span id="statusDot" class="status-dot"></span>
-        <span id="statusText">Mode Demo</span>
+
+      <div class="search-wrapper">
+        <span class="search-icon-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="globalSearchInput" placeholder="Cari pasal PPh 21 Profesi, Orang Pribadi, UMKM, PPN..." oninput="handleGlobalSearch(this.value)" />
+        <button id="btnClearSearch" class="search-clear" onclick="clearGlobalSearch()">✕</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+
+      <!-- BERANDA -->
+      <section id="view-home" class="view-panel active">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Kalkulator & Layanan Cepat</h2>
+            <span class="badge-tag">6-in-1 Pajak</span>
+          </div>
+          <div class="quick-grid">
+            <button class="menu-tile" onclick="openTab('view-calc', 'pph21')">
+              <div class="tile-icon bg-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/></svg>
+              </div>
+              <div>
+                <strong>PPh 21 Karyawan</strong>
+                <span>Skema TER bulanan</span>
+              </div>
+            </button>
+
+            <button class="menu-tile" onclick="openTab('view-calc', 'profesi')">
+              <div class="tile-icon bg-violet">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+              </div>
+              <div>
+                <strong>PPh 21 Profesi</strong>
+                <span>Tenaga ahli & freelancer</span>
+              </div>
+            </button>
+
+            <button class="menu-tile" onclick="openTab('view-calc', 'op')">
+              <div class="tile-icon bg-sky">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <strong>PPh Orang Pribadi</strong>
+                <span>Progresif Ps. 17 & PTKP</span>
+              </div>
+            </button>
+
+            <button class="menu-tile" onclick="openTab('view-calc', 'badan')">
+              <div class="tile-icon bg-indigo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              </div>
+              <div>
+                <strong>PPh Badan 31E</strong>
+                <span>Tarif 22% & diskon 50%</span>
+              </div>
+            </button>
+
+            <button class="menu-tile" onclick="openTab('view-calc', 'umkm')">
+              <div class="tile-icon bg-cyan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </div>
+              <div>
+                <strong>PPh UMKM 0,5%</strong>
+                <span>Bebas s.d. 500 jt/thn</span>
+              </div>
+            </button>
+
+            <button class="menu-tile" onclick="openTab('view-calc', 'ppn')">
+              <div class="tile-icon bg-purple">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </div>
+              <div>
+                <strong>PPN 11% & 12%</strong>
+                <span>Hitung DPP & PPN</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2 id="dirTitle">Referensi Tarif & Pasal Populer</h2>
+            <span id="dirCount" class="badge-tag">7 Regulasi</span>
+          </div>
+          <div id="regulationList"></div>
+          <div id="noSearchBox" class="hidden" style="text-align:center; padding:14px 0;">
+            <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Pasal atau kata kunci tidak ditemukan di daftar cepat.</p>
+            <button class="btn-full" onclick="forwardSearchToAI()">Tanyakan Langsung ke AI</button>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Disclaimer Akademik:</strong> Aplikasi ini adalah <em>prototype</em> simulasi pembelajaran untuk tugas kuliah. Hasil perhitungan dan jawaban AI bersifat edukatif serta bukan pengganti konsultasi resmi Direktorat Jenderal Pajak (DJP).
+        </div>
+      </section>
+
+      <!-- TANYA AI -->
+      <section id="view-ai" class="view-panel">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Asisten AI Perpajakan</h2>
+            <button onclick="copyLastAi()" style="background:#ede9fe; border:none; color:#5b21b6; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Salin Jawaban</button>
+          </div>
+
+          <div class="chips-scroll">
+            <button class="chip-btn" onclick="sendQuickAI('Bagaimana perhitungan PPh 21 Profesi atau Bukan Pegawai?')">PPh 21 Profesi</button>
+            <button class="chip-btn" onclick="sendQuickAI('Berapa lapisan tarif PPh Orang Pribadi Pasal 17 UU HPP?')">Tarif Orang Pribadi</button>
+            <button class="chip-btn" onclick="sendQuickAI('Apa aturan PPh Badan 22% dan diskon Pasal 31E?')">PPh Badan 31E</button>
+            <button class="chip-btn" onclick="sendQuickAI('Jelaskan PPh Final UMKM 0,5% dan batas Rp500 juta!')">UMKM 0,5%</button>
+          </div>
+
+          <div id="chatContainer" class="chat-box">
+            <div class="bubble ai">Halo! Saya asisten AI perpajakan Anda. Silakan tanyakan aturan seputar PPh 21 Karyawan, PPh 21 Profesi, PPh Orang Pribadi, PPh Badan, UMKM, atau PPN.</div>
+          </div>
+
+          <div class="ai-input-row">
+            <input type="text" id="aiTextInput" placeholder="Ketik pertanyaan pajak di sini..." onkeypress="if(event.key==='Enter') sendAiMessage()" />
+            <button class="btn-send" onclick="sendAiMessage()">Kirim</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KALKULATOR PAJAK 6-IN-1 -->
+      <section id="view-calc" class="view-panel">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Kalkulator Simulasi Pajak</h2>
+            <span class="badge-tag">6-in-1</span>
+          </div>
+
+          <div class="segment-tabs">
+            <button class="seg-btn active" data-calc="pph21" onclick="selectCalcTab('pph21')">PPh 21 Gaji</button>
+            <button class="seg-btn" data-calc="profesi" onclick="selectCalcTab('profesi')">PPh 21 Profesi</button>
+            <button class="seg-btn" data-calc="op" onclick="selectCalcTab('op')">Orang Pribadi</button>
+            <button class="seg-btn" data-calc="badan" onclick="selectCalcTab('badan')">PPh Badan</button>
+            <button class="seg-btn" data-calc="umkm" onclick="selectCalcTab('umkm')">UMKM 0,5%</button>
+            <button class="seg-btn" data-calc="ppn" onclick="selectCalcTab('ppn')">PPN</button>
+          </div>
+
+          <!-- 1. PPh 21 Karyawan TER -->
+          <div id="form-pph21" class="calc-box">
+            <label class="field-label">Penghasilan Bruto per Bulan (Rp)</label>
+            <input type="number" id="valBruto21" class="field-input" placeholder="Contoh: 12000000" />
+            <label class="field-label">Kategori Status PTKP (TER)</label>
+            <select id="valPtkp21" class="field-input">
+              <option value="A">Kategori A (TK/0, TK/1, K/0)</option>
+              <option value="B">Kategori B (TK/2, TK/3, K/1, K/2)</option>
+              <option value="C">Kategori C (K/3)</option>
+            </select>
+            <button class="btn-full" onclick="computeTax('pph21')">Hitung PPh 21 Karyawan</button>
+          </div>
+
+          <!-- 2. PPh 21 Profesi / Bukan Pegawai -->
+          <div id="form-profesi" class="calc-box hidden">
+            <label class="field-label">Jenis Profesi / Jasa Bukan Pegawai</label>
+            <select id="valJenisProfesi" class="field-input">
+              <option value="Tenaga Ahli (Dokter, Pengacara, Konsultan, Akuntan)">Tenaga Ahli (Dokter, Pengacara, Konsultan)</option>
+              <option value="Pekerja Seni, Kreator Konten & Pembicara">Pekerja Seni, Kreator Konten & Pembicara</option>
+              <option value="Agen Asuransi / Distributor MLM / Freelancer">Agen Asuransi / Distributor / Freelancer</option>
+            </select>
+            <label class="field-label">Penghasilan Bruto / Honorarium (Rp)</label>
+            <input type="number" id="valBrutoProfesi" class="field-input" placeholder="Contoh: 20000000" />
+            <button class="btn-full" onclick="computeTax('profesi')">Hitung PPh 21 Profesi (DPP 50%)</button>
+          </div>
+
+          <!-- 3. PPh Orang Pribadi Tahunan (Pasal 17) -->
+          <div id="form-op" class="calc-box hidden">
+            <label class="field-label">Total Penghasilan Neto Setahun (Rp)</label>
+            <input type="number" id="valNetoOp" class="field-input" placeholder="Contoh: 180000000" />
+            <label class="field-label">Status PTKP (Penghasilan Tidak Kena Pajak)</label>
+            <select id="valPtkpOp" class="field-input">
+              <option value="54000000">TK/0 - Tidak Kawin, 0 Tanggungan (Rp 54.000.000)</option>
+              <option value="58500000">TK/1 atau K/0 - 1 Tanggungan / Kawin (Rp 58.500.000)</option>
+              <option value="63000000">TK/2 atau K/1 (Rp 63.000.000)</option>
+              <option value="67500000">TK/3 atau K/2 (Rp 67.500.000)</option>
+              <option value="72000000">K/3 - Kawin, 3 Tanggungan (Rp 72.000.000)</option>
+            </select>
+            <button class="btn-full" onclick="computeTax('op')">Hitung PPh Orang Pribadi Tahunan</button>
+          </div>
+
+          <!-- 4. PPh Badan -->
+          <div id="form-badan" class="calc-box hidden">
+            <label class="field-label">Peredaran Bruto / Omzet Setahun (Rp)</label>
+            <input type="number" id="valOmzetBadan" class="field-input" placeholder="Contoh: 6000000000" />
+            <label class="field-label">Penghasilan Kena Pajak / Laba Fiskal (Rp)</label>
+            <input type="number" id="valPkpBadan" class="field-input" placeholder="Contoh: 800000000" />
+            <button class="btn-full" onclick="computeTax('badan')">Hitung PPh Badan (Pasal 17 & 31E)</button>
+          </div>
+
+          <!-- 5. UMKM -->
+          <div id="form-umkm" class="calc-box hidden">
+            <label class="field-label">Omzet Bruto Bulan Ini (Rp)</label>
+            <input type="number" id="valOmzetUmkm" class="field-input" placeholder="Contoh: 45000000" />
+            <label class="field-label">Akumulasi Omzet Tahun Berjalan (Rp)</label>
+            <input type="number" id="valAkumUmkm" class="field-input" placeholder="Contoh: 520000000" />
+            <label class="field-label">Jenis Wajib Pajak</label>
+            <select id="valJenisUmkm" class="field-input">
+              <option value="op">Orang Pribadi (Bebas pajak s.d. 500 jt/thn)</option>
+              <option value="badan">Badan Usaha (CV / PT Perorangan)</option>
+            </select>
+            <button class="btn-full" onclick="computeTax('umkm')">Hitung PPh Final 0,5%</button>
+          </div>
+
+          <!-- 6. PPN -->
+          <div id="form-ppn" class="calc-box hidden">
+            <label class="field-label">Dasar Pengenaan Pajak / Harga Jual (Rp)</label>
+            <input type="number" id="valDppPpn" class="field-input" placeholder="Contoh: 15000000" />
+            <label class="field-label">Tarif PPN Berlaku</label>
+            <select id="valTarifPpn" class="field-input">
+              <option value="0.11">11% (Tarif Efektif Barang/Jasa Umum)</option>
+              <option value="0.12">12% (Tarif UU HPP / Barang Mewah)</option>
+            </select>
+            <button class="btn-full" onclick="computeTax('ppn')">Hitung PPN Terutang</button>
+          </div>
+
+          <!-- Output Result -->
+          <div class="result-panel">
+            <div class="result-header">
+              <span>Estimasi Pajak Terutang</span>
+              <span id="outEffRate" class="rate-pill">0% Efektif</span>
+            </div>
+            <div id="outNominal" class="result-nominal">Rp 0</div>
+            <div class="bar-track">
+              <div id="outBar" class="bar-progress"></div>
+            </div>
+            <p id="outNote" class="result-note">Masukkan nominal di atas untuk melihat rincian langkah perhitungan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIWAYAT -->
+      <section id="view-history" class="view-panel">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Riwayat Simulasi</h2>
+            <button onclick="wipeHistory()" style="background:none; border:none; color:#ef4444; font-size:11.5px; font-weight:700; cursor:pointer;">Hapus Semua</button>
+          </div>
+          <div id="historyBox">
+            <p style="text-align:center; font-size:12px; color:#94a3b8; padding:24px 0;">Belum ada riwayat perhitungan.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="view-home" onclick="openTab('view-home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Beranda</span>
       </button>
-    </div>
+      <button class="nav-btn" data-target="view-ai" onclick="openTab('view-ai')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Tanya AI</span>
+      </button>
+      <button class="nav-btn" data-target="view-calc" onclick="openTab('view-calc')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+        <span>Kalkulator</span>
+      </button>
+      <button class="nav-btn" data-target="view-history" onclick="openTab('view-history')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Riwayat</span>
+      </button>
+    </nav>
+  </div>
 
-    <div class="search-wrapper">
-      <span class="search-icon-left">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </span>
-      <input type="text" id="globalSearchInput" placeholder="Cari pasal, tarif PPh 21, UMKM, PPN, atau PPh Badan..." oninput="handleGlobalSearch(this.value)" />
-      <button id="btnClearSearch" class="search-clear" onclick="clearGlobalSearch()">✕</button>
-    </div>
-  </header>
-
-  <main class="main-wrap">
-
-    <section id="view-home" class="view-panel active">
-      <div class="card">
-        <div class="card-title-row">
-          <h2>Layanan Utama</h2>
-          <span class="badge-tag">Siap Offline</span>
-        </div>
-        <div class="quick-grid">
-          <button class="menu-tile" onclick="openTab('view-ai')">
-            <div class="tile-icon bg-purple">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div>
-              <strong>Tanya AI Pajak</strong>
-              <span>Konsultasi pasal & aturan</span>
-            </div>
-          </button>
-
-          <button class="menu-tile" onclick="openTab('view-calc', 'pph21')">
-            <div class="tile-icon bg-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
-            </div>
-            <div>
-              <strong>Hitung PPh 21</strong>
-              <span>Simulasi TER bulanan</span>
-            </div>
-          </button>
-
-          <button class="menu-tile" onclick="openTab('view-calc', 'badan')">
-            <div class="tile-icon bg-indigo">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-            </div>
-            <div>
-              <strong>PPh Badan 31E</strong>
-              <span>Tarif 22% & diskon 50%</span>
-            </div>
-          </button>
-
-          <button class="menu-tile" onclick="openTab('view-calc', 'umkm')">
-            <div class="tile-icon bg-cyan">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
-            </div>
-            <div>
-              <strong>PPh UMKM & PPN</strong>
-              <span>Final 0,5% & PPN 11%/12%</span>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title-row">
-          <h2 id="dirTitle">Referensi Tarif & Pasal Populer</h2>
-          <span id="dirCount" class="badge-tag">6 Regulasi</span>
-        </div>
-        <div id="regulationList"></div>
-        <div id="noSearchBox" class="hidden" style="text-align:center; padding:14px 0;">
-          <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Pasal atau kata kunci tidak ditemukan di daftar cepat.</p>
-          <button class="btn-full" onclick="forwardSearchToAI()">Tanyakan Langsung ke AI</button>
-        </div>
-      </div>
-
-      <div class="disclaimer">
-        <strong>Disclaimer Akademik:</strong> Aplikasi ini adalah <em>prototype</em> simulasi pembelajaran untuk tugas kuliah. Hasil perhitungan dan jawaban AI bersifat edukatif serta bukan pengganti konsultasi resmi Direktorat Jenderal Pajak (DJP).
-      </div>
-    </section>
-
-    <section id="view-ai" class="view-panel">
-      <div class="card">
-        <div class="card-title-row">
-          <h2>Asisten AI Perpajakan</h2>
-          <button onclick="copyLastAi()" style="background:#ede9fe; border:none; color:#5b21b6; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Salin Jawaban</button>
-        </div>
-
-        <div class="chips-scroll">
-          <button class="chip-btn" onclick="sendQuickAI('Apa aturan PPh Badan 22% dan diskon Pasal 31E?')">PPh Badan Pasal 31E</button>
-          <button class="chip-btn" onclick="sendQuickAI('Bagaimana cara hitung PPh 21 skema TER?')">Skema PPh 21 TER</button>
-          <button class="chip-btn" onclick="sendQuickAI('Jelaskan PPh Final UMKM 0,5% dan batas Rp500 juta!')">UMKM 0,5%</button>
-          <button class="chip-btn" onclick="sendQuickAI('Kapan pengusaha wajib menjadi PKP untuk PPN?')">Syarat PKP & PPN</button>
-        </div>
-
-        <div id="chatContainer" class="chat-box">
-          <div class="bubble ai">Halo! Saya asisten AI perpajakan Anda. Silakan ketik pertanyaan seputar pasal UU HPP, PPh 21, PPh Badan, UMKM, atau PPN di bawah ini.</div>
-        </div>
-
-        <div class="ai-input-row">
-          <input type="text" id="aiTextInput" placeholder="Ketik pertanyaan pajak di sini..." onkeypress="if(event.key==='Enter') sendAiMessage()" />
-          <button class="btn-send" onclick="sendAiMessage()">Kirim</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-calc" class="view-panel">
-      <div class="card">
-        <div class="card-title-row">
-          <h2>Kalkulator Simulasi Pajak</h2>
-          <span class="badge-tag">4-in-1</span>
-        </div>
-
-        <div class="segment-tabs">
-          <button class="seg-btn active" data-calc="pph21" onclick="selectCalcTab('pph21')">PPh 21</button>
-          <button class="seg-btn" data-calc="badan" onclick="selectCalcTab('badan')">PPh Badan</button>
-          <button class="seg-btn" data-calc="umkm" onclick="selectCalcTab('umkm')">UMKM</button>
-          <button class="seg-btn" data-calc="ppn" onclick="selectCalcTab('ppn')">PPN</button>
-        </div>
-
-        <div id="form-pph21" class="calc-box">
-          <label class="field-label">Penghasilan Bruto per Bulan (Rp)</label>
-          <input type="number" id="valBruto21" class="field-input" placeholder="Contoh: 12000000" />
-          <label class="field-label">Kategori Status PTKP (TER)</label>
-          <select id="valPtkp21" class="field-input">
-            <option value="A">Kategori A (TK/0, TK/1, K/0)</option>
-            <option value="B">Kategori B (TK/2, TK/3, K/1, K/2)</option>
-            <option value="C">Kategori C (K/3)</option>
-          </select>
-          <button class="btn-full" onclick="computeTax('pph21')">Hitung PPh 21 Bulanan</button>
-        </div>
-
-        <div id="form-badan" class="calc-box hidden">
-          <label class="field-label">Peredaran Bruto / Omzet Setahun (Rp)</label>
-          <input type="number" id="valOmzetBadan" class="field-input" placeholder="Contoh: 6000000000" />
-          <label class="field-label">Penghasilan Kena Pajak / Laba Fiskal (Rp)</label>
-          <input type="number" id="valPkpBadan" class="field-input" placeholder="Contoh: 800000000" />
-          <button class="btn-full" onclick="computeTax('badan')">Hitung PPh Badan (Pasal 17 & 31E)</button>
-        </div>
-
-        <div id="form-umkm" class="calc-box hidden">
-          <label class="field-label">Omzet Bruto Bulan Ini (Rp)</label>
-          <input type="number" id="valOmzetUmkm" class="field-input" placeholder="Contoh: 45000000" />
-          <label class="field-label">Akumulasi Omzet Tahun Berjalan (Rp)</label>
-          <input type="number" id="valAkumUmkm" class="field-input" placeholder="Contoh: 520000000" />
-          <label class="field-label">Jenis Wajib Pajak</label>
-          <select id="valJenisUmkm" class="field-input">
-            <option value="op">Orang Pribadi (Bebas pajak s.d. 500 jt/thn)</option>
-            <option value="badan">Badan Usaha (CV / PT Perorangan)</option>
-          </select>
-          <button class="btn-full" onclick="computeTax('umkm')">Hitung PPh Final 0,5%</button>
-        </div>
-
-        <div id="form-ppn" class="calc-box hidden">
-          <label class="field-label">Dasar Pengenaan Pajak / Harga Jual (Rp)</label>
-          <input type="number" id="valDppPpn" class="field-input" placeholder="Contoh: 15000000" />
-          <label class="field-label">Tarif PPN Berlaku</label>
-          <select id="valTarifPpn" class="field-input">
-            <option value="0.11">11% (Tarif Efektif Barang/Jasa Umum)</option>
-            <option value="0.12">12% (Tarif UU HPP / Barang Mewah)</option>
-          </select>
-          <button class="btn-full" onclick="computeTax('ppn')">Hitung PPN Terutang</button>
-        </div>
-
-        <div class="result-panel">
-          <div class="result-header">
-            <span>Estimasi Pajak Terutang</span>
-            <span id="outEffRate" class="rate-pill">0% Efektif</span>
-          </div>
-          <div id="outNominal" class="result-nominal">Rp 0</div>
-          <div class="bar-track">
-            <div id="outBar" class="bar-progress"></div>
-          </div>
-          <p id="outNote" class="result-note">Masukkan nominal di atas untuk melihat rincian langkah perhitungan.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-history" class="view-panel">
-      <div class="card">
-        <div class="card-title-row">
-          <h2>Riwayat Simulasi</h2>
-          <button onclick="wipeHistory()" style="background:none; border:none; color:#ef4444; font-size:11.5px; font-weight:700; cursor:pointer;">Hapus Semua</button>
-        </div>
-        <div id="historyBox">
-          <p style="text-align:center; font-size:12px; color:#94a3b8; padding:24px 0;">Belum ada riwayat perhitungan.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="view-home" onclick="openTab('view-home')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Beranda</span>
-    </button>
-    <button class="nav-btn" data-target="view-ai" onclick="openTab('view-ai')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>Tanya AI</span>
-    </button>
-    <button class="nav-btn" data-target="view-calc" onclick="openTab('view-calc')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
-      <span>Kalkulator</span>
-    </button>
-    <button class="nav-btn" data-target="view-history" onclick="openTab('view-history')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>Riwayat</span>
-    </button>
-  </nav>
-
+  <!-- Modal API Key -->
   <div id="apiModal" class="modal-overlay hidden">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -856,21 +1039,90 @@
 
   <script>
     const REGULATIONS = [
-      { title: "PPh Pasal 21 (Skema TER)", pasal: "PP 58/2023", desc: "Pemotongan pajak gaji karyawan masa Jan–Nov menggunakan Tarif Efektif Rata-Rata berdasarkan kategori PTKP A, B, atau C." },
-      { title: "PPh Badan & Fasilitas 31E", pasal: "UU HPP Ps. 17 & 31E", desc: "Tarif umum PPh Badan sebesar 22%. Omzet s.d. Rp50 Miliar mendapat diskon tarif 50% (11%) untuk bagian omzet s.d. Rp4,8 Miliar." },
+      { title: "PPh Pasal 21 Karyawan (TER)", pasal: "PP 58/2023", desc: "Pemotongan pajak gaji karyawan masa Jan–Nov menggunakan Tarif Efektif Rata-Rata berdasarkan kategori PTKP A, B, atau C." },
+      { title: "PPh Pasal 21 Profesi / Bukan Pegawai", pasal: "PMK 168/2023", desc: "Dihitung dengan rumus: Tarif Pasal 17 × (50% × Penghasilan Bruto) untuk dokter, konsultan, pengacara, kreator, dan freelancer." },
+      { title: "PPh Orang Pribadi (Tarif Progresif)", pasal: "UU HPP Ps. 17", desc: "Tarif progresif PKP setahun: 5% (s.d. 60 jt), 15% (>60–250 jt), 25% (>250–500 jt), 30% (>500 jt–5 M), dan 35% (>5 M)." },
+      { title: "PPh Badan & Fasilitas 31E", pasal: "UU HPP Ps. 17 & 31E", desc: "Tarif umum PPh Badan 22%. Omzet s.d. Rp50 Miliar mendapat diskon tarif 50% (11%) untuk bagian omzet s.d. Rp4,8 Miliar." },
       { title: "PPh Final UMKM 0,5%", pasal: "PP 55/2022", desc: "Tarif 0,5% dari omzet bulanan. Wajib Pajak Orang Pribadi bebas pajak (0%) untuk akumulasi omzet sampai dengan Rp500 juta/tahun." },
       { title: "PPN (Pajak Pertambahan Nilai)", pasal: "UU HPP Ps. 7", desc: "Tarif PPN 11% untuk barang/jasa umum dan 12% untuk barang mewah. Wajib dipungut oleh Pengusaha Kena Pajak (PKP)." },
-      { title: "Batasan Pengusaha Kena Pajak", pasal: "PMK 197/2013", desc: "Pengusaha dengan peredaran bruto melebihi Rp4,8 miliar dalam satu tahun buku wajib dikukuhkan sebagai PKP." },
-      { title: "PPh Pasal 23 (Jasa & Modal)", pasal: "UU PPh Ps. 23", desc: "Tarif 15% untuk dividen, bunga, royalti, hadiah; serta tarif 2% untuk imbalan jasa teknik, manajemen, dan konsultan." }
+      { title: "Batasan Pengusaha Kena Pajak", pasal: "PMK 197/2013", desc: "Pengusaha dengan peredaran bruto melebihi Rp4,8 miliar dalam satu tahun buku wajib dikukuhkan sebagai PKP." }
     ];
 
+    let authMode = 'login';
+    let currentUser = JSON.parse(localStorage.getItem('taxaiedu_session') || 'null');
+    let usersDB = JSON.parse(localStorage.getItem('taxaiedu_users') || '[]');
     let geminiKey = localStorage.getItem('taxaiedu_key') || '';
     let historyData = JSON.parse(localStorage.getItem('taxaiedu_hist') || '[]');
     let lastAiAnswer = '';
 
-    renderRegulations(REGULATIONS);
-    refreshApiStatus();
-    renderHistoryList();
+    initApp();
+
+    function initApp() {
+      if (currentUser) {
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        document.getElementById('welcomeUserText').textContent = `Halo, ${currentUser.name}`;
+      } else {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+      }
+      renderRegulations(REGULATIONS);
+      refreshApiStatus();
+      renderHistoryList();
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tabAuthLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabAuthReg').classList.toggle('active', mode === 'register');
+      document.getElementById('fieldRegName').classList.toggle('hidden', mode === 'login');
+      document.getElementById('btnAuthAction').textContent = mode === 'login' ? 'Masuk ke Aplikasi' : 'Daftar & Masuk';
+    }
+
+    function handleAuthSubmit() {
+      const user = document.getElementById('authUser').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      const name = document.getElementById('authName').value.trim();
+
+      if (!user || pass.length < 4) {
+        return toast('Isi username/email dan sandi min. 4 karakter.');
+      }
+
+      if (authMode === 'register') {
+        if (!name) return toast('Masukkan nama lengkap Anda.');
+        if (usersDB.some(u => u.user === user)) return toast('Username/email sudah terdaftar.');
+        const newAcc = { name, user, pass };
+        usersDB.push(newAcc);
+        localStorage.setItem('taxaiedu_users', JSON.stringify(usersDB));
+        currentUser = newAcc;
+        localStorage.setItem('taxaiedu_session', JSON.stringify(currentUser));
+        toast('Pendaftaran berhasil!');
+        initApp();
+      } else {
+        const found = usersDB.find(u => u.user === user && u.pass === pass);
+        if (!found) {
+          return toast('Akun tidak ditemukan atau sandi salah.');
+        }
+        currentUser = found;
+        localStorage.setItem('taxaiedu_session', JSON.stringify(currentUser));
+        toast(`Selamat datang, ${found.name}!`);
+        initApp();
+      }
+    }
+
+    function loginDemoAccount() {
+      currentUser = { name: 'Mahasiswa Pajak (Demo)', user: 'demo@taxaiedu.id' };
+      localStorage.setItem('taxaiedu_session', JSON.stringify(currentUser));
+      toast('Masuk dengan Akun Demo.');
+      initApp();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('taxaiedu_session');
+      toast('Anda telah keluar.');
+      initApp();
+    }
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -886,11 +1138,7 @@
     function openTab(viewId, subCalc) {
       document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.target === viewId);
-      });
-
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === viewId));
       if (subCalc) selectCalcTab(subCalc);
     }
 
@@ -919,9 +1167,7 @@
     function handleGlobalSearch(keyword) {
       const q = keyword.trim().toLowerCase();
       document.getElementById('btnClearSearch').style.display = q ? 'block' : 'none';
-      if (!document.getElementById('view-home').classList.contains('active')) {
-        openTab('view-home');
-      }
+      if (!document.getElementById('view-home').classList.contains('active')) openTab('view-home');
       const filtered = REGULATIONS.filter(r =>
         r.title.toLowerCase().includes(q) ||
         r.pasal.toLowerCase().includes(q) ||
@@ -932,8 +1178,7 @@
     }
 
     function clearGlobalSearch() {
-      const inp = document.getElementById('globalSearchInput');
-      inp.value = '';
+      document.getElementById('globalSearchInput').value = '';
       handleGlobalSearch('');
     }
 
@@ -981,7 +1226,7 @@
         txt.textContent = 'AI Live';
       } else {
         dot.classList.remove('live');
-        txt.textContent = 'Mode Demo';
+        txt.textContent = 'Demo';
       }
     }
 
@@ -1017,7 +1262,7 @@
 
       if (geminiKey) {
         try {
-          const sys = "Anda adalah asisten edukasi perpajakan Indonesia untuk prototype tugas kuliah. Jawab ringkas, terstruktur, dan sebutkan dasar hukum/pasal yang relevan (UU HPP, UU PPh, UU PPN, atau PP).";
+          const sys = "Anda adalah asisten edukasi perpajakan Indonesia untuk prototype tugas kuliah. Jawab ringkas, terstruktur, dan sebutkan dasar hukum/pasal yang relevan (UU HPP, UU PPh, UU PPN, atau PMK 168/2023).";
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1035,20 +1280,20 @@
         setTimeout(() => {
           const low = q.toLowerCase();
           let ans = '';
-          if (low.includes('badan') || low.includes('31e')) {
-            ans = "📌 Dasar Hukum: Pasal 17 ayat (1) huruf b & Pasal 31E UU PPh (UU HPP).\n\n• Tarif Umum PPh Badan: 22% dari Penghasilan Kena Pajak.\n• Fasilitas Pasal 31E: WP Badan dengan omzet s.d. Rp50 miliar mendapat pengurangan tarif 50% (menjadi 11%) atas bagian PKP dari peredaran bruto sampai dengan Rp4,8 miliar.";
-          } else if (low.includes('21') || low.includes('ter')) {
-            ans = "📌 Dasar Hukum: PP Nomor 58 Tahun 2023 & PMK 168 Tahun 2023.\n\n• Masa Januari–November: Pemotongan PPh 21 menggunakan Tarif Efektif Rata-Rata (TER) bulanan berdasarkan kategori PTKP (A, B, atau C).\n• Masa Desember: Dihitung ulang dengan tarif progresif Pasal 17 UU PPh dikurangi pajak yang telah dipotong Jan–Nov.";
+          if (low.includes('profesi') || low.includes('bukan pegawai') || low.includes('dokter')) {
+            ans = "📌 Dasar Hukum: PMK 168 Tahun 2023 & Pasal 21 UU PPh.\n\n• Subjek: Tenaga ahli (dokter, pengacara, konsultan), pekerja seni, pembicara, dan freelancer.\n• Rumus: Tarif Pasal 17 × (50% × Penghasilan Bruto).\n• Contoh: Bruto Rp20 juta → DPP = Rp10 juta → PPh 21 = 5% × Rp10 juta = Rp500.000.";
+          } else if (low.includes('orang pribadi') || low.includes('progresif') || low.includes('ptkp')) {
+            ans = "📌 Dasar Hukum: Pasal 17 ayat (1) huruf a UU PPh (UU HPP).\n\n• PKP = Penghasilan Neto Setahun dikurangi PTKP (TK/0 = Rp54 juta).\n• Lapisan Tarif: 5% (s.d. 60 jt), 15% (>60–250 jt), 25% (>250–500 jt), 30% (>500 jt–5 M), 35% (>5 M).";
+          } else if (low.includes('badan') || low.includes('31e')) {
+            ans = "📌 Dasar Hukum: Pasal 17 ayat (1) huruf b & Pasal 31E UU PPh.\n\n• Tarif Umum PPh Badan: 22%.\n• Fasilitas Pasal 31E: WP Badan dengan omzet s.d. Rp50 miliar mendapat diskon tarif 50% (menjadi 11%) atas bagian PKP dari omzet sampai dengan Rp4,8 miliar.";
           } else if (low.includes('umkm')) {
-            ans = "📌 Dasar Hukum: PP Nomor 55 Tahun 2022 & Pasal 4 ayat (2) UU HPP.\n\n• Tarif: 0,5% dari peredaran bruto setiap bulan.\n• Khusus WP Orang Pribadi: Akumulasi omzet sampai dengan Rp500.000.000 dalam satu tahun pajak tidak dikenai PPh Final (0%).";
-          } else if (low.includes('pkp') || low.includes('ppn')) {
-            ans = "📌 Dasar Hukum: Pasal 3A UU PPN & PMK 197/PMK.03/2013.\n\n• Pengusaha dengan omzet melebihi Rp4,8 miliar dalam satu tahun buku wajib dikukuhkan sebagai Pengusaha Kena Pajak (PKP) dan memungut PPN (11% umum / 12% barang mewah).";
+            ans = "📌 Dasar Hukum: PP Nomor 55 Tahun 2022 & Pasal 4 ayat (2) UU HPP.\n\n• Tarif: 0,5% dari omzet bulanan. Khusus WP Orang Pribadi bebas pajak (0%) untuk akumulasi omzet s.d. Rp500 juta/tahun.";
           } else {
             ans = `📌 Analisis Simulasi (${q}):\n\nBerdasarkan UU Harmonisasi Peraturan Perpajakan (UU No. 7 Tahun 2021), kewajiban pajak dihitung dari Dasar Pengenaan Pajak (DPP) dikalikan tarif pasal terkait.\n\n💡 Info: Anda menggunakan Mode Demo Offline. Isi Gemini API Key di pojok kanan atas untuk jawaban AI dinamis.`;
           }
           loadingBubble.textContent = ans;
           lastAiAnswer = ans;
-        }, 550);
+        }, 500);
       }
     }
 
@@ -1063,6 +1308,29 @@
       document.getElementById('outNote').textContent = 'Masukkan nominal di atas untuk melihat rincian langkah perhitungan.';
     }
 
+    function calcProgressivePph17(pkp) {
+      if (pkp <= 0) return 0;
+      let tax = 0;
+      const b1 = Math.min(pkp, 60000000);
+      tax += b1 * 0.05;
+      if (pkp > 60000000) {
+        const b2 = Math.min(pkp - 60000000, 190000000);
+        tax += b2 * 0.15;
+      }
+      if (pkp > 250000000) {
+        const b3 = Math.min(pkp - 250000000, 250000000);
+        tax += b3 * 0.25;
+      }
+      if (pkp > 500000000) {
+        const b4 = Math.min(pkp - 500000000, 4500000000);
+        tax += b4 * 0.30;
+      }
+      if (pkp > 5000000000) {
+        tax += (pkp - 5000000000) * 0.35;
+      }
+      return tax;
+    }
+
     function computeTax(type) {
       let tax = 0, base = 0, label = '', note = '';
 
@@ -1075,8 +1343,26 @@
         if (kat === 'B') rate = base <= 6200000 ? 0 : (base <= 12000000 ? 0.025 : 0.06);
         if (kat === 'C') rate = base <= 6600000 ? 0 : (base <= 14000000 ? 0.03 : 0.07);
         tax = base * rate;
-        label = 'PPh Pasal 21 (TER)';
-        note = `Simulasi TER Kategori ${kat} (${(rate * 100).toFixed(1)}%) × Bruto ${formatIDR(base)} (PP 58/2023).`;
+        label = 'PPh 21 Karyawan (TER)';
+        note = `TER Kategori ${kat} (${(rate * 100).toFixed(1)}%) × Bruto ${formatIDR(base)} (PP 58/2023).`;
+      } else if (type === 'profesi') {
+        base = parseFloat(document.getElementById('valBrutoProfesi').value) || 0;
+        const jenisProf = document.getElementById('valJenisProfesi').value;
+        if (base <= 0) return toast('Masukkan penghasilan bruto profesi.');
+        const dpp = base * 0.5;
+        tax = calcProgressivePph17(dpp);
+        label = 'PPh 21 Profesi';
+        note = `${jenisProf}: DPP = 50% × ${formatIDR(base)} = ${formatIDR(dpp)}, dikalikan tarif progresif Pasal 17 (PMK 168/2023).`;
+      } else if (type === 'op') {
+        base = parseFloat(document.getElementById('valNetoOp').value) || 0;
+        const ptkp = parseFloat(document.getElementById('valPtkpOp').value);
+        if (base <= 0) return toast('Masukkan penghasilan neto setahun.');
+        const pkp = Math.max(0, Math.floor((base - ptkp) / 1000) * 1000);
+        tax = calcProgressivePph17(pkp);
+        label = 'PPh Orang Pribadi';
+        note = pkp === 0
+          ? `Penghasilan Neto (${formatIDR(base)}) masih di bawah PTKP (${formatIDR(ptkp)}), sehingga PPh Terutang Rp 0.`
+          : `PKP Setahun = ${formatIDR(base)} - PTKP ${formatIDR(ptkp)} = ${formatIDR(pkp)}. Dihitung dengan tarif progresif Pasal 17 UU HPP.`;
       } else if (type === 'badan') {
         const omzet = parseFloat(document.getElementById('valOmzetBadan').value) || 0;
         base = parseFloat(document.getElementById('valPkpBadan').value) || 0;
